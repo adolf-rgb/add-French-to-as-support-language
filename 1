@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Multi-Language Website</title>
+
+<style>
+body{
+    font-family: Arial, sans-serif;
+    margin: 0;
+    padding: 0;
+    background: #f5f5f5;
+}
+
+header{
+    background: #0d6efd;
+    color: white;
+    padding: 20px;
+    text-align: center;
+}
+
+.language-box{
+    margin-top: 10px;
+}
+
+select{
+    padding: 8px;
+    border-radius: 5px;
+    border: none;
+}
+
+.container{
+    max-width: 1000px;
+    margin: 30px auto;
+    padding: 20px;
+}
+
+.card{
+    background: white;
+    padding: 20px;
+    border-radius: 10px;
+    box-shadow: 0 0 10px rgba(0,0,0,.1);
+}
+
+h2{
+    color: #0d6efd;
+}
+
+button{
+    background: #0d6efd;
+    color: white;
+    border: none;
+    padding: 10px 20px;
+    border-radius: 5px;
+    cursor: pointer;
+}
+
+button:hover{
+    background: #0b5ed7;
+}
+</style>
+</head>
+<body>
+
+<header>
+    <h1 id="title">Welcome to Our Website</h1>
+
+    <div class="language-box">
+        <select id="language">
+            <option value="en">English</option>
+            <option value="fr">Français</option>
+        </select>
+    </div>
+</header>
+
+<div class="container">
+    <div class="card">
+        <h2 id="aboutTitle">About Us</h2>
+
+        <p id="aboutText">
+            We provide high-quality products and services for our customers.
+        </p>
+
+        <button id="shopBtn">Shop Now</button>
+    </div>
+</div>
+
+<script>
+const translations = {
+    en: {
+        title: "Welcome to Our Website",
+        aboutTitle: "About Us",
+        aboutText: "We provide high-quality products and services for our customers.",
+        shopBtn: "Shop Now"
+    },
+
+    fr: {
+        title: "Bienvenue sur notre site Web",
+        aboutTitle: "À propos de nous",
+        aboutText: "Nous fournissons des produits et des services de haute qualité à nos clients.",
+        shopBtn: "Acheter maintenant"
+    }
+};
+
+document.getElementById("language").addEventListener("change", function() {
+    const lang = this.value;
+
+    document.getElementById("title").textContent =
+        translations[lang].title;
+
+    document.getElementById("aboutTitle").textContent =
+        translations[lang].aboutTitle;
+
+    document.getElementById("aboutText").textContent =
+        translations[lang].aboutText;
+
+    document.getElementById("shopBtn").textContent =
+        translations[lang].shopBtn;
+
+    document.documentElement.lang = lang;
+});
+</script>
+
+</body>
+</html>
